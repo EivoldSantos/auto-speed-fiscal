@@ -2,6 +2,10 @@
 
 Validação e correção automática de arquivos **SPED EFD ICMS/IPI** e **SPED EFD-Contribuições (PIS/COFINS)**.
 
+O sistema recebe o `.txt` gerado pelo ERP, detecta o tipo de escrituração pelo registro 0000, corrige o que dá para automatizar e lista o restante como pendência para correção manual assistida, com o objetivo de zerar ou reduzir ao mínimo os erros na importação pelo PVA da Receita Federal.
+
+> 🇺🇸 **English:** Full-stack tool (FastAPI + Next.js) that validates and auto-fixes Brazilian SPED tax files (EFD ICMS/IPI and EFD-Contribuições) against the official PVA layouts, and lists what still needs a manual fix.
+
 ## Stack
 
 - **Backend:** Python 3.10+ · FastAPI · SQLite
@@ -98,7 +102,7 @@ Documentação interativa disponível em **http://localhost:8000/docs**
 ## Estrutura
 
 ```
-sped-app/
+auto-speed-fiscal/
 ├── backend/
 │   ├── main.py                  # FastAPI — endpoints e banco (dual engine)
 │   ├── engine.py                # Engine ICMS/IPI
@@ -118,7 +122,7 @@ sped-app/
 │   │   ├── Historico.tsx        # Lista de processamentos
 │   │   ├── Comparativo.tsx      # Gráficos mês a mês
 │   │   └── PendenciasManual.tsx # Pendências ICMS e Contribuições
-│   └── package.json                 # Arquivos SPED de teste e relatórios PVA
+│   └── package.json
 ├── iniciar.bat                  # Windows
 ├── iniciar.sh                   # Linux/Mac
 ├── CONTEXT.md                   # Contexto técnico completo
